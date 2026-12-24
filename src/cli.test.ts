@@ -156,6 +156,15 @@ describe('run', () => {
     expect(calls).toEqual([[SKILLS_TASK.command, SKILLS_TASK.args]]);
   });
 
+  it('updates global skills only, never project skills', async () => {
+    const calls: [string, string[]][] = [];
+    const executor = async (cmd: string, args: string[]) => { calls.push([cmd, args]); };
+
+    await run(['skills'], executor, allInstalled);
+
+    expect(calls).toEqual([['npx', ['--yes', 'skills', 'update', '-g', '-y']]]);
+  });
+
   it('executes claude + skills when targeting both', async () => {
     const calls: [string, string[]][] = [];
     const executor = async (cmd: string, args: string[]) => { calls.push([cmd, args]); };

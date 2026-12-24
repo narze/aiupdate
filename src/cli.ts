@@ -37,7 +37,7 @@ export const AI_TOOLS: Tool[] = [
 export const SKILLS_TASK: Tool = {
   name: 'skills',
   command: 'npx',
-  args: ['--yes', 'skills', 'update', '-g', '-p', '-y'],
+  args: ['--yes', 'skills', 'update', '-g', '-y'],
 };
 
 async function defaultChecker(command: string): Promise<boolean> {
