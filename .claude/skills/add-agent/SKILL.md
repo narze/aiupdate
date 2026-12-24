@@ -58,4 +58,4 @@ git commit -m "Add <tool> to update list"
 - `versioned: true` → aiupdate shows "up to date (x.y.z)" or "x.y.z → a.b.c" after update
 - `versioned: false` → just shows ✔ with no version info (use when `--version` output doesn't contain semver)
 - Tools not installed on the user's machine are silently skipped at runtime — safe to add any tool
-- The `skills` task (`npx skills update -g -p -y`) always runs regardless of targeted args — don't add it to `AI_TOOLS`
+- The `skills` task (`npx skills update -g -y`, global skills only) runs when no tool is targeted or when `skills` is targeted - don't add it to `AI_TOOLS`
